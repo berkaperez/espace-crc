@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept E · Santé publique — Espace CRC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--navy:#0E2A47;--navy2:#163A61;--red:#DA291C;--redd:#A51E14;--teal:#00857C;--amber:#E07A00;--ink:#1B2430;--mute:#5A6675;--bg:#F1F4F8;--line:#DCE2EA}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+.w{width:min(1240px,calc(100% - 40px));margin:0 auto}
+.reg{background:var(--navy);color:#B9C7D8;font-size:13.5px}
+.reg .w{display:flex;justify-content:space-between;gap:12px;padding:6px 0;flex-wrap:wrap}
+.reg nav a{margin-right:16px}.reg nav a:hover{color:#fff}.reg .on{color:#fff;font-weight:700}
+.reg .demo{color:#FFB4AE}
+header.main{background:#fff;border-bottom:1px solid var(--line)}
+header.main .w{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{width:48px;height:48px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:21px}
+.logo b{display:block;font-size:21px;font-weight:800;color:var(--navy);line-height:1.05}.logo span{font-size:13px;color:var(--mute)}
+.mn{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.mn a{padding:10px 12px;font-weight:700;font-size:15.5px;color:var(--navy);white-space:nowrap;border-radius:6px}
+.mn a:hover{background:var(--bg)}
+.mn a i{font-size:11px;margin-left:5px;color:var(--mute)}
+.tools{display:flex;gap:10px;align-items:center}
+.tools .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--navy);position:relative}
+.tools .ic b{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10.5px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.tools img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--navy)}
+/* emergency strip */
+.emerg{background:#FFF6EC;border-bottom:1px solid #F7DDBE}
+.emerg .w{display:flex;align-items:center;gap:14px;padding:10px 0;font-size:15px}
+.emerg b{color:#fff;background:var(--amber);padding:3px 10px;border-radius:4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;flex:none}
+.emerg a{margin-left:auto;font-weight:700;color:var(--amber);white-space:nowrap}
+/* top band */
+.band{background:linear-gradient(180deg,var(--bg),#fff 75%);padding:34px 0 10px}
+.band h1{font-size:38px;line-height:1.1;margin:0 0 6px;color:var(--navy);font-weight:800}
+.band p{margin:0;color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:34px;padding:26px 0 40px}
+.h2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:8px;margin:0 0 18px}
+.h2 h2{margin:0;font-size:23px;color:var(--navy);font-weight:800}
+.h2 a{font-weight:700;color:var(--red);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;transition:box-shadow .2s}
+.card:hover{box-shadow:0 10px 26px -14px rgba(14,42,71,.45)}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.card .b{padding:14px 16px 16px}
+.card .m{font-size:13.5px;color:var(--mute);display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.card .m span{font-weight:700;color:var(--teal);text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.card h3{margin:0;font-size:18.5px;line-height:1.3;color:var(--navy)}
+.spot{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--navy);color:#fff;border-radius:12px;overflow:hidden}
+.spot img{width:100%;height:100%;object-fit:cover;min-height:260px;display:block}
+.spot .b{padding:28px}
+.spot small{color:#FFB4AE;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.spot h3{font-size:27px;line-height:1.15;margin:8px 0 10px}
+.spot p{color:#C6D2E0;margin:0 0 18px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--red);color:#fff;padding:11px 18px;border-radius:6px;font-weight:700;font-size:15px}.btn:hover{background:var(--redd)}
+.btn.o{background:transparent;border:2px solid #fff}
+/* sidebar */
+.side .blk{margin-bottom:28px}
+.rep a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.rep small{display:block;color:var(--mute);font-size:13.5px}.rep b{color:var(--navy);font-size:16px;line-height:1.3}
+.rep a:hover b{color:var(--red)}
+.urg{border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;display:grid;grid-template-columns:96px 1fr;height:98px}
+.urg img{width:100%;height:100%;object-fit:cover}
+.urg div{padding:10px 12px}.urg span{font-size:11.5px;font-weight:800;color:#fff;background:var(--amber);padding:2px 7px;border-radius:3px;text-transform:uppercase}
+.urg b{display:block;color:var(--navy);margin-top:6px;line-height:1.25}
+.prof{border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;gap:14px;align-items:center}
+.prof .i{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.prof b{color:var(--navy);display:block}.prof small{color:var(--mute)}
+/* topics */
+.topics{background:var(--bg);padding:40px 0}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.az a{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--navy);font-size:14px}
+.az a.on{background:var(--navy);color:#fff}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tg a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:center;font-weight:700;color:var(--navy)}
+.tg a i{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#FDECEA;color:var(--red);flex:none;font-size:18px}
+.tg a:nth-child(3n+2) i{background:#E3F3F1;color:var(--teal)}.tg a:nth-child(3n) i{background:#E6EEF7;color:var(--navy2)}
+.tg a:hover{border-color:var(--navy)}
+/* data */
+.data{padding:44px 0}
+.dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dc{border-top:4px solid var(--red);background:#fff;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);padding:20px}
+.dc:nth-child(2){border-color:var(--teal)}.dc:nth-child(3){border-color:var(--amber)}.dc:nth-child(4){border-color:var(--navy)}
+.dc b{display:block;font-size:42px;font-weight:800;line-height:1;color:var(--navy)}
+.dc span{color:var(--mute);font-size:15px}
+.dc .bar{height:6px;background:var(--bg);border-radius:6px;margin-top:12px;overflow:hidden}.dc .bar i{display:block;height:100%;background:var(--red)}
+/* footer */
+footer{background:var(--navy);color:#C6D2E0;font-size:15px}
+footer .w{padding:36px 0}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 10px;font-size:16px}
+footer p{margin:4px 0}
+.soc{display:flex;gap:10px;margin-top:14px}.soc a{width:40px;height:40px;border-radius:50%;border:1px solid #3A5677;display:grid;place-items:center;color:#fff}.soc a:hover{background:var(--red);border-color:var(--red)}
+.legal{border-top:1px solid #24466D;margin-top:26px;padding-top:14px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:1000px){.grid,.spot{grid-template-columns:1fr}.mn{display:none}.tg,.dg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards,.tg,.dg,.fg{grid-template-columns:1fr}.band h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="reg"><div class="w"><nav><a class="on" href="#">Siège national</a><a href="#">Comités régionaux</a><a href="#">Volontaires</a></nav><span class="demo">Concept E · « Santé publique » — maquette académique non officielle</span><span><a class="on" href="#">FR</a> · <a href="#">EN</a></span></div></div>
+<header class="main"><div class="w">
+  <a class="logo" href="#"><i class="fa-solid fa-hand-holding-heart"></i><span><b>Espace CRC</b>Croix-Rouge camerounaise</span></a>
+  <nav class="mn"><a href="#">Thématiques<i class="fa-solid fa-chevron-down"></i></a><a href="#">Directions<i class="fa-solid fa-chevron-down"></i></a><a href="#">Actualités<i class="fa-solid fa-chevron-down"></i></a><a href="#">Urgences<i class="fa-solid fa-chevron-down"></i></a><a href="#">Documents</a><a href="#">Données</a><a href="#">À propos</a></nav>
+  <div class="tools"><a class="ic" href="#"><i class="fa-solid fa-magnifying-glass"></i></a><a class="ic" href="#"><i class="fa-regular fa-bell"></i><b id="nN"></b></a><img src="../assets/img/profil-armalle.jpg" alt="NKE LESSOUGA Armalle" title="NKE LESSOUGA Armalle · Stagiaire en communication"></div>
+</div></header>
+<div class="emerg"><div class="w"><b>Urgence</b><span>Inondations dans l’Extrême-Nord : point de coordination quotidien à 8 h 30 (DGC)</span><a href="#">Situation →</a></div></div>
+
+<div class="band"><div class="w"><h1>Bonjour Armalle</h1><p id="sum"></p></div></div>
+
+<div class="w grid">
+  <main>
+    <div class="h2"><h2>Actualités</h2><a href="#">Toutes les actualités →</a></div>
+    <div class="cards" id="cards"></div>
+    <div class="spot"><img src="../assets/img/volontariat.jpg" alt=""><div class="b"><small>Coup de projecteur</small><h3>CRC Infos N°1 : mieux s’informer pour mieux servir</h3><p>Diagnostic de la circulation de l’information, plan d’action en six points, interview de la Secrétaire générale, portraits et agenda.</p><a class="btn" href="../newsletter/index.html"><i class="fa-solid fa-book-open"></i> Lire le bulletin</a> <a class="btn o" href="../newsletter/crc-infos-n1.pdf">PDF</a></div></div>
+  </main>
+  <aside class="side">
+    <div class="blk"><div class="h2"><h2>Principaux repères</h2></div><div class="rep" id="rep"></div></div>
+    <div class="blk"><div class="h2"><h2>Situations d’urgence</h2></div>
+      <a class="urg" href="#"><img src="../assets/img/volontaires-4.jpg" alt=""><div><span>Niveau 2</span><b>Inondations — Extrême-Nord</b><small style="color:var(--mute)">3 départements · DGC</small></div></a>
+      <a class="urg" href="#"><img src="../assets/img/don-de-sang.jpg" alt=""><div><span style="background:var(--teal)">Appel</span><b>Réserves de sang : nouvelle collecte</b><small style="color:var(--mute)">Siège · DSAS</small></div></a></div>
+    <div class="blk"><div class="h2"><h2>Secrétaire générale</h2></div><div class="prof"><span class="i">AM</span><div><b>Aïcha MOUNCHIPOU</b><small>Secrétaire générale (personnage fictif) — « L’information est un outil de travail. »</small></div></div></div>
+  </aside>
+</div>
+
+<section class="topics"><div class="w">
+  <div class="h2"><h2>Thématiques de A à Z</h2><a href="#">Index complet →</a></div>
+  <div class="az" id="az"></div>
+  <div class="tg">
+    <a href="#"><i class="fa-solid fa-kit-medical"></i>Premiers secours</a><a href="#"><i class="fa-solid fa-droplet"></i>Don de sang</a><a href="#"><i class="fa-solid fa-people-group"></i>Volontariat et jeunesse</a><a href="#"><i class="fa-solid fa-house-flood-water"></i>Gestion des catastrophes</a>
+    <a href="#"><i class="fa-solid fa-scale-balanced"></i>Droit international humanitaire</a><a href="#"><i class="fa-solid fa-hand-holding-droplet"></i>Eau, hygiène et assainissement</a><a href="#"><i class="fa-solid fa-heart-pulse"></i>Santé communautaire</a><a href="#"><i class="fa-solid fa-link"></i>Rétablissement des liens familiaux</a>
+  </div>
+</div></section>
+
+<section class="data"><div class="w">
+  <div class="h2"><h2>Données : la circulation de l’information</h2><a href="#">Méthodologie →</a></div>
+  <div class="dg">
+    <div class="dc"><b>62 %</b><span>apprennent les décisions par le bouche-à-oreille</span><div class="bar"><i style="width:62%"></i></div></div>
+    <div class="dc"><b>3 j</b><span>délai moyen d’un courrier interne</span><div class="bar"><i style="width:45%;background:var(--teal)"></i></div></div>
+    <div class="dc"><b>1 sur 2</b><span>ne trouve pas la dernière version d’un document</span><div class="bar"><i style="width:50%;background:var(--amber)"></i></div></div>
+    <div class="dc"><b>78 %</b><span>souhaitent un espace unique d’information</span><div class="bar"><i style="width:78%;background:var(--navy)"></i></div></div>
+  </div>
+  <p style="color:var(--mute);font-size:13.5px;margin:12px 0 0">Source : enquête interne auprès de 86 agents (données illustratives).</p>
+</div></section>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><h4>Espace CRC</h4><p>Plateforme de communication interne des services centraux de la Croix-Rouge camerounaise.</p><p>Rédaction : NKE LESSOUGA Armalle</p><div class="soc"><a href="https://www.facebook.com/lacroixrougecamerounaise/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a><a href="https://x.com/CroixRougeCam" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a><a href="http://croix-rouge.cm/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i></a><a href="mailto:info@croix-rouge.cm"><i class="fa-solid fa-envelope"></i></a></div></div>
+    <div><h4>Nous contacter</h4><p>63, rue 2005 (rue Henry Dunant)</p><p>BP 631 Yaoundé, Cameroun</p><p>Tél. (237) 2 22 22 41 77</p><p>info@croix-rouge.cm</p></div>
+    <div><h4>Espace CRC</h4><p>Notes de service</p><p>Documents</p><p>Agenda</p><p>Annuaire</p></div>
+    <div><h4>Les 7 Principes</h4><p>Humanité · Impartialité · Neutralité · Indépendance · Volontariat · Unité · Universalité</p></div>
+  </div>
+  <div class="legal"><span>© 2026 Espace CRC — maquette réalisée dans le cadre d’un projet académique, non officielle.</span><span>Photos : Wikimedia Commons</span></div>
+</div></footer>
+
+<script src="../js/data.js"></script><script src="common.js"></script>
+<script>
+const {C,esc}=H,$=id=>document.getElementById(id);
+$('nN').textContent=C.notifications.filter(n=>!n.lu).length;
+$('sum').textContent=H.d(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+H.unread().length+' notes de service à lire';
+const im={n1:'volontaires-3',n2:'volontaires-4',n3:'volontaires-1',n4:'volontaires-2',n5:'don-de-sang',n6:'volontariat',n7:'equipe-terrain',n8:'volontaires-3'};
+$('cards').innerHTML=C.news.slice(0,4).map(n=>`<a class="card" href="#"><img src="../assets/img/${im[n.id]}.jpg" alt=""><div class="b"><div class="m">${H.d(n.date,{day:'numeric',month:'long',year:'numeric'})} · <span>${esc(n.type)}</span></div><h3>${esc(n.titre)}</h3></div></a>`).join('');
+$('rep').innerHTML=H.upcoming(4).map(e=>`<a href="#"><small>${H.d(e.date,{day:'numeric',month:'long'})} · ${H.t(e.date)}</small><b>${esc(e.titre)}</b></a>`).join('');
+$('az').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<a href="#" class="${l==='P'?'on':''}">${l}</a>`).join('');
+</script>
+</body>
+</html>

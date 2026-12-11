@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Le Fil — Espace CRC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--paper:#F4EFE6;--ink:#17130F;--mute:#6E665C;--line:#E2D9CB;--red:#DA291C;
+  --butter:#F3E3A6;--sage:#D5E0C8;--sky:#D3E2EE;--peach:#F6D5C2;--lilac:#E2DAF0;--r:28px}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 "Inter Tight",system-ui,sans-serif;
+  background-image:radial-gradient(rgba(23,19,15,.05) 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.ribbon{background:var(--ink);color:#EDE6DA;font-size:12px;text-align:center;padding:6px 12px}
+/* floating pill nav */
+.nav{position:sticky;top:14px;z-index:5;margin:18px auto 0;width:min(1240px,calc(100% - 32px));display:flex;align-items:center;gap:8px;
+  background:rgba(255,253,248,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px -18px rgba(40,30,10,.35)}
+.logo{font-family:"Instrument Serif";font-size:28px;line-height:1;margin-right:14px;white-space:nowrap}
+.logo i{font-style:italic;color:var(--red)}
+.links{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.links a{padding:9px 14px;border-radius:999px;font-weight:500;font-size:14px;color:var(--mute);white-space:nowrap}
+.links a.on{background:var(--ink);color:#fff}.links a:hover:not(.on){background:#EFE7D9;color:var(--ink)}
+.ibtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#EFE7D9;position:relative;flex:none}
+.ibtn b{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.me{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--ink);color:#fff;flex:none}
+.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--butter)}
+.me small{display:block;font-size:11px;opacity:.7;line-height:1.1}.me span{font-size:13px;font-weight:600;line-height:1.2}
+main{width:min(1240px,calc(100% - 32px));margin:0 auto;padding:40px 0 30px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(56px,8vw,104px);line-height:.92;margin:0;letter-spacing:-.02em}
+.hero h1 em{color:var(--red)}
+.hero p{color:var(--mute);font-size:17px;margin:14px 0 0}
+.cmd{background:#FFFDF8;border:1px solid var(--line);border-radius:22px;padding:18px}
+.cmd label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:600}
+.cmd .in{display:flex;align-items:center;gap:10px;margin-top:8px;background:var(--paper);border-radius:14px;padding:12px 14px;font-size:16px;color:var(--mute)}
+.cmd kbd{margin-left:auto;font:600 11px "Inter Tight";background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.chip i{color:var(--red);margin-right:6px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:16px}
+.t{border-radius:var(--r);padding:24px;position:relative;overflow:hidden;background:#FFFDF8;border:1px solid var(--line)}
+.t h3{font-family:"Instrument Serif";font-weight:400;font-size:30px;line-height:1;margin:0 0 14px}
+.lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.lab a{letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink);border-bottom:1.5px solid currentColor}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.c8{grid-column:span 8}.c12{grid-column:span 12}.r2{grid-row:span 2}.r3{grid-row:span 3}
+.lead{padding:0;border:0;color:#fff;min-height:420px}
+.lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(15,10,5,.85))}
+.lead .tx{position:absolute;left:0;right:0;bottom:0;padding:28px;z-index:1}
+.lead .tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;margin-bottom:12px}
+.lead h2{font-family:"Instrument Serif";font-weight:400;font-size:44px;line-height:1;margin:0 0 10px;max-width:640px}
+.lead p{margin:0;opacity:.85;max-width:560px}
+.read li{list-style:none;display:grid;grid-template-columns:auto 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.read ul{margin:0;padding:0}.read li:first-child{border-top:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:#CFC5B4}.dot.imp{background:var(--red);box-shadow:0 0 0 4px rgba(218,41,28,.15)}
+.read b{display:block;font-weight:600;line-height:1.3}.read small{color:var(--mute)}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper);margin-right:6px}
+.butter{background:var(--butter);border-color:transparent}.sage{background:var(--sage);border-color:transparent}.sky{background:var(--sky);border-color:transparent}.peach{background:var(--peach);border-color:transparent}.lilac{background:var(--lilac);border-color:transparent}.ink{background:var(--ink);color:#F4EFE6;border-color:transparent}
+.bull{display:flex;gap:18px;align-items:center}
+.bull img{width:118px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 14px 26px -10px rgba(60,40,0,.45);flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;margin-top:12px}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(0,0,0,.08)}.ev:first-of-type{border-top:0}
+.ev .dd{background:#FFFDF8;border-radius:14px;text-align:center;padding:6px 0;line-height:1.05}
+.ev .dd b{display:block;font-family:"Instrument Serif";font-size:24px;font-weight:400}.ev .dd small{font-size:10px;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.ev strong{display:block;font-weight:600;font-size:14px;line-height:1.25}.ev span{font-size:12.5px;color:#4C463E}
+.task{padding:10px 0;border-top:1px solid rgba(0,0,0,.08)}.task:first-of-type{border-top:0}
+.task b{font-weight:600;font-size:14px;display:block}.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.7);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.ticker{grid-row:auto;padding:16px 0;display:flex;align-items:center;gap:0;min-height:0}
+.ticker .k{flex:none;padding:0 22px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--butter)}
+.ticker .m{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker .m div{display:inline-flex;gap:48px;white-space:nowrap;animation:mq 40s linear infinite;font-family:"Instrument Serif";font-size:24px}
+.ticker .m div span::before{content:"✦";color:var(--red);margin-right:14px;font-size:16px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.poll .o{margin:10px 0}.poll .o div{display:flex;justify-content:space-between;font-size:14px;font-weight:500}.poll .bar{background:rgba(255,255,255,.6)}.poll .bar i{background:var(--red)}
+.big{font-family:"Instrument Serif";font-size:76px;line-height:.9}
+.people{display:flex;margin:6px 0 12px}.people span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:3px solid #FFFDF8;margin-left:-10px;color:var(--ink)}.people span:first-child{margin-left:0}
+.idea{background:#FFFDF8;border-radius:16px;padding:12px 14px;font-size:14px;margin-top:10px;display:flex;gap:10px;align-items:flex-start}
+.idea b{flex:none;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;padding:2px 9px}
+.docs a{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.docs a:first-child{border-top:0}
+.docs i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper);flex:none}
+.docs small{margin-left:auto;color:var(--mute);white-space:nowrap}
+footer{width:min(1240px,calc(100% - 32px));margin:20px auto 30px;background:var(--ink);color:#EDE6DA;border-radius:36px;padding:40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h2{font-family:"Instrument Serif";font-weight:400;font-size:52px;line-height:.95;margin:0;color:#fff}footer h2 em{color:var(--butter)}
+footer h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--butter)}
+footer p{margin:4px 0;font-size:14px;opacity:.85}
+.soc{display:flex;gap:8px;margin-top:12px}.soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}.soc a:hover{background:var(--butter);color:var(--ink)}
+.small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.c7,.c5,.c8{grid-column:span 12}.c4{grid-column:span 6}.c3{grid-column:span 6}footer{grid-template-columns:1fr}}
+@media(max-width:640px){.c4,.c3{grid-column:span 12}.lead h2{font-size:32px}.me div{display:none}.me{padding:4px}.logo{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="ribbon">Concept A · « Le Fil » — maquette académique, non officielle. Noms et chiffres fictifs.</div>
+<nav class="nav">
+  <a class="logo" href="#">le fil<i>.</i></a>
+  <div class="links">
+    <a class="on" href="#">Accueil</a><a href="#">Actualités</a><a href="#">Bulletin</a><a href="#">Agenda</a><a href="#">Échanges</a><a href="#">Documents</a><a href="#">Équipe</a><a href="#">Idées</a>
+  </div>
+  <a class="ibtn" href="#"><i class="fa-regular fa-bell"></i><b id="nN"></b></a>
+  <a class="me" href="#"><img src="../assets/img/profil-armalle.jpg" alt=""><div><span>Armalle N.</span><small>Stagiaire comm.</small></div></a>
+</nav>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1 class="serif">Bonjour<br><em>Armalle.</em></h1>
+      <p id="sum"></p>
+    </div>
+    <div class="cmd">
+      <label>Que cherchez-vous ?</label>
+      <div class="in"><i class="fa-solid fa-magnifying-glass"></i> Une note, un document, un collègue… <kbd>Ctrl K</kbd></div>
+      <div class="chips"><span class="chip"><i class="fa-solid fa-file-signature"></i>Notes de service</span><span class="chip"><i class="fa-solid fa-book-open"></i>CRC Infos N°1</span><span class="chip"><i class="fa-solid fa-envelope-open-text"></i>Suivi du courrier</span><span class="chip"><i class="fa-solid fa-address-book"></i>Annuaire</span></div>
+    </div>
+  </section>
+
+  <section class="bento">
+    <a class="t lead c7 r3" href="#" id="lead"></a>
+    <div class="t c5 r3 read"><div class="lab">À lire <a href="#">Tout voir</a></div><h3>Vos notes en attente</h3><ul id="unread"></ul></div>
+
+    <div class="t ink c12 ticker"><span class="k">Info flash</span><div class="m"><div id="flash"></div></div></div>
+
+    <div class="t butter c4 r2"><div class="lab">Bulletin interne</div><div class="bull"><img src="../newsletter/page-1.jpg" alt="Couverture CRC Infos N°1"><div><h3>CRC Infos N°1</h3><p style="margin:0;font-size:14px">Dossier spécial : mieux s’informer pour mieux servir.</p><a class="btn" href="../newsletter/index.html"><i class="fa-solid fa-book-open"></i> Lire</a></div></div></div>
+    <div class="t sage c4 r2"><div class="lab">Agenda <a href="#">Calendrier</a></div><div id="agenda"></div></div>
+    <div class="t sky c4 r2"><div class="lab">Mes tâches <a href="#">Tout</a></div><div id="tasks"></div></div>
+
+    <div class="t peach c5 r2 poll"><div class="lab">Sondage de la semaine</div><h3 id="pq" style="font-size:25px"></h3><div id="po"></div></div>
+    <div class="t c3 r2"><div class="lab">Accusés de lecture</div><div class="big" id="acc"></div><p style="margin:6px 0 0;color:var(--mute);font-size:14px">confirmations sur la dernière note de service</p></div>
+    <div class="t lilac c4 r2"><div class="lab">Boîte à idées</div><div id="ideas"></div></div>
+
+    <div class="t c4 r2"><div class="lab">L’équipe en ligne</div><div class="people" id="ppl"></div><p style="margin:0;font-size:14px;color:var(--mute)" id="pplt"></p><a class="btn" href="#"><i class="fa-solid fa-comments"></i> Ouvrir les échanges</a></div>
+    <div class="t c8 r2 docs"><div class="lab">Documents récents <a href="#">Bibliothèque</a></div><div id="docs"></div></div>
+  </section>
+</main>
+
+<footer>
+  <div><h2>Le bon message,<br><em>au bon moment.</em></h2><div class="soc"><a href="https://www.facebook.com/lacroixrougecamerounaise/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a><a href="https://x.com/CroixRougeCam" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a><a href="http://croix-rouge.cm/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i></a><a href="mailto:info@croix-rouge.cm"><i class="fa-solid fa-envelope"></i></a></div></div>
+  <div><h4>Contacts</h4><p>63, rue 2005 (rue Henry Dunant)</p><p>BP 631 Yaoundé, Cameroun</p><p>Tél. (237) 2 22 22 41 77</p><p>info@croix-rouge.cm</p></div>
+  <div><h4>Rédaction</h4><p>NKE LESSOUGA Armalle</p><p>Stagiaire en communication</p><h4 style="margin-top:18px">7 Principes</h4><p style="font-size:13px">Humanité · Impartialité · Neutralité · Indépendance · Volontariat · Unité · Universalité</p></div>
+  <div class="small"><span>© 2026 Espace CRC · maquette académique, non officielle</span><span>Photos : Wikimedia Commons</span></div>
+</footer>
+
+<script src="../js/data.js"></script><script src="common.js"></script>
+<script>
+const {C,esc}=H, $=id=>document.getElementById(id);
+const un=H.unread(), up=H.upcoming(4);
+$('nN').textContent=C.notifications.filter(n=>!n.lu).length;
+$('sum').innerHTML=`${H.d(new Date(),{weekday:'long',day:'numeric',month:'long'})} · <b>${un.length} notes à lire</b> · prochain rendez-vous : ${up[0]?esc(up[0].titre)+', '+H.t(up[0].date):'—'}`;
+const lead=C.news.find(n=>n.id==='n2');
+$('lead').innerHTML=`<img src="../assets/img/volontaires-4.jpg" alt=""><div class="tx"><span class="tag">${esc(lead.type)} · ${H.sig(lead.service)}</span><h2>${esc(lead.titre)}</h2><p>${esc(lead.resume)}</p></div>`;
+$('unread').innerHTML=un.slice(0,5).map(n=>`<li><span class="dot ${n.important?'imp':''}"></span><div><b>${esc(n.titre)}</b><small><span class="pill">${esc(n.type)}</span>${H.sig(n.service)} · ${H.ago(n.date)}</small></div></li>`).join('');
+const fl=C.flash.map(f=>`<span>${esc(f)}</span>`).join('');$('flash').innerHTML=fl+fl;
+$('agenda').innerHTML=up.map(e=>`<div class="ev"><div class="dd"><small>${H.d(e.date,{weekday:'short'})}</small><b>${new Date(e.date).getDate()}</b></div><div><strong>${esc(e.titre)}</strong><span>${H.t(e.date)} · ${esc(e.lieu)}</span></div></div>`).join('');
+$('tasks').innerHTML=C.tasks.filter(t=>t.statut!=='termine').slice(0,4).map(t=>`<div class="task"><b>${esc(t.titre)}</b><small style="color:#4C463E">${H.sig(t.service)} · échéance ${H.d(t.echeance,{day:'numeric',month:'short'})}</small><div class="bar"><i style="width:${Math.max(t.progres,4)}%"></i></div></div>`).join('');
+$('pq').textContent=C.poll.question;
+$('po').innerHTML=C.poll.options.map(o=>{const p=Math.round(o.votes*100/H.pollTotal);return `<div class="o"><div><span>${esc(o.label)}</span><b>${p} %</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+$('acc').textContent=C.news[0].accuses;
+$('ideas').innerHTML=[...C.ideas].sort((a,b)=>b.votes-a.votes).slice(0,3).map(i=>`<div class="idea"><b>▲ ${i.votes}</b><span>${esc(i.texte)}</span></div>`).join('');
+const on=C.people.filter(p=>p.statut==='en ligne'), tints=['#F3E3A6','#D5E0C8','#D3E2EE','#F6D5C2','#E2DAF0','#F3E3A6'];
+$('ppl').innerHTML=on.slice(0,6).map((p,i)=>`<span title="${esc(p.nom)}" style="background:${tints[i]}">${H.ini(p.nom)}</span>`).join('');
+$('pplt').textContent=on.length+' collègues connectés en ce moment';
+const ic={pdf:'fa-file-pdf',doc:'fa-file-word',xls:'fa-file-excel',ppt:'fa-file-powerpoint'};
+$('docs').innerHTML=[...C.documents].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5).map(d=>`<a href="#"><i class="fa-regular ${ic[d.type]}"></i><span><b style="font-weight:600">${esc(d.titre)}</b><br><small style="margin:0">${esc(d.cat)} · ${H.sig(d.service)}</small></span><small>${H.ago(d.date)}</small></a>`).join('');
+</script>
+</body>
+</html>

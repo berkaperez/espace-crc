@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · Manifeste — Espace CRC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--ink:#0E0E0E;--red:#DA291C;--paper:#FFFFFF;--gray:#F2F2F0;--rule:#0E0E0E;--mute:#5F5F5B}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 "Newsreader",Georgia,serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.g{font-family:"Archivo",sans-serif}
+.wrap{width:min(1280px,calc(100% - 40px));margin:0 auto}
+/* top strip */
+.strip{border-bottom:1px solid var(--rule);font:500 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.04em}
+.strip .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+.strip .live{color:var(--red)}.strip .live::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:8px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.2}}
+/* masthead */
+.mast{padding:18px 0 0}
+.mast .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.mast h1{font-family:"Archivo";font-weight:900;font-stretch:62%;font-size:clamp(70px,13.5vw,190px);line-height:.8;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+.mast h1 span{color:var(--red)}
+.mast .side{font:500 12px/1.5 "IBM Plex Mono";text-align:right;padding-bottom:12px;min-width:220px}
+.mast .side b{display:block;font:800 15px "Archivo";text-transform:uppercase}
+.me{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--rule);padding:6px 12px 6px 6px;margin-top:10px}
+.me img{width:34px;height:34px;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.me span{font:700 13px "Archivo";text-transform:uppercase;text-align:left;line-height:1.1}.me small{display:block;font:400 11px "IBM Plex Mono";text-transform:none}
+/* nav */
+.nav{border-top:6px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:16px;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:1;min-width:max-content;padding:12px 16px;border-right:1px solid var(--rule);font:700 13px "Archivo";text-transform:uppercase;letter-spacing:.02em;display:flex;gap:8px;align-items:baseline}
+.nav a:last-child{border-right:0}
+.nav a small{font:500 11px "IBM Plex Mono";color:var(--red)}
+.nav a.on{background:var(--ink);color:#fff;text-decoration:none}.nav a.on small{color:#fff}
+/* flash */
+.flash{background:var(--red);color:#fff;display:flex;align-items:stretch;font:600 14px "Archivo"}
+.flash b{background:var(--ink);padding:10px 16px;text-transform:uppercase;font-weight:800;flex:none}
+.flash .m{overflow:hidden;flex:1;display:flex;align-items:center}
+.flash .m div{white-space:nowrap;display:inline-flex;gap:40px;animation:mq 45s linear infinite;padding-left:20px}
+.flash .m span::after{content:"■";margin-left:40px;font-size:9px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.col{padding:24px 22px;border-right:1px solid var(--rule)}.col:first-child{padding-left:0}.col:last-child{border-right:0;padding-right:0}
+.kick{font:600 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--red);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:14px}
+.kick span{color:var(--ink)}
+.duo{position:relative;background:var(--red);overflow:hidden}
+.duo img{display:block;width:100%;height:340px;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.lead h2{font:900 clamp(34px,4vw,56px)/.95 "Archivo";font-stretch:75%;text-transform:uppercase;margin:16px 0 10px;letter-spacing:-.005em}
+.lead p.dek{font-size:20px;line-height:1.4;margin:0 0 12px}
+.lead .by{font:500 12px "IBM Plex Mono";color:var(--mute)}
+.lead .body{columns:2;column-gap:24px;column-rule:1px solid #ccc;margin-top:14px;font-size:15.5px}
+.lead .body p{margin:0 0 10px}.lead .body p:first-child::first-letter{float:left;font:900 64px/.8 "Archivo";margin:6px 8px 0 0;color:var(--red)}
+.notes li{list-style:none;display:grid;grid-template-columns:40px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid #d9d9d6}
+.notes ul{margin:0;padding:0}
+.notes .n{font:900 30px/1 "Archivo";font-stretch:62%;color:var(--red)}
+.notes b{font:700 16px/1.2 "Archivo";display:block}.notes small{font:500 11.5px "IBM Plex Mono";color:var(--mute);text-transform:uppercase}
+.notes .imp{display:inline-block;background:var(--ink);color:#fff;font:600 10px "IBM Plex Mono";padding:1px 5px;margin-right:6px}
+.ag{width:100%;border-collapse:collapse}
+.ag td{padding:10px 0;border-bottom:1px solid #d9d9d6;vertical-align:top}
+.ag td:first-child{font:600 13px "IBM Plex Mono";width:84px;white-space:nowrap}
+.ag b{font:700 15px/1.2 "Archivo";display:block}.ag small{font:400 12px "IBM Plex Mono";color:var(--mute)}
+.stamp{margin-top:18px;border:2px solid var(--ink);padding:14px;font:500 12px/1.5 "IBM Plex Mono"}
+.stamp b{font:900 44px/1 "Archivo";font-stretch:62%;display:block;color:var(--red)}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.figs div{padding:22px;border-right:1px solid var(--rule)}.figs div:first-child{padding-left:0}.figs div:last-child{border-right:0}
+.figs b{font:900 clamp(56px,7vw,96px)/.85 "Archivo";font-stretch:62%;display:block}
+.figs b.r{color:var(--red)}
+.figs span{font:500 12.5px/1.4 "IBM Plex Mono";text-transform:uppercase;display:block;margin-top:8px}
+/* bulletin */
+.bull{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--red);color:#fff;margin:28px 0}
+.bull .tx{padding:34px}
+.bull h2{font:900 clamp(48px,6vw,88px)/.85 "Archivo";font-stretch:62%;text-transform:uppercase;margin:0 0 16px}
+.bull p{font-size:19px;margin:0 0 20px;max-width:420px}
+.bull a.b{display:inline-block;background:#fff;color:var(--ink);font:800 14px "Archivo";text-transform:uppercase;padding:14px 20px}
+.bull .pages{display:flex;gap:14px;padding:26px 26px 26px 0;align-items:center;overflow:hidden}
+.bull .pages img{width:31%;border:1px solid rgba(0,0,0,.2);box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+/* lower */
+.low{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.low .col:first-child{padding-left:0}
+.docs{width:100%;border-collapse:collapse;font:500 13px "IBM Plex Mono"}
+.docs th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6px 6px 6px 0;text-transform:uppercase;font-size:11px}
+.docs td{padding:9px 6px 9px 0;border-bottom:1px solid #d9d9d6}.docs td:first-child{font:700 14px "Archivo"}
+.tag{display:inline-block;border:1px solid var(--ink);padding:0 5px;font-size:10.5px;text-transform:uppercase}
+.poll .o{margin:12px 0}.poll .o div{display:flex;justify-content:space-between;font:600 14px "Archivo"}
+.poll .bar{height:14px;background:var(--gray);margin-top:4px}.poll .bar i{display:block;height:100%;background:var(--ink)}.poll .o:first-of-type .bar i{background:var(--red)}
+.idea{border-left:4px solid var(--red);padding:4px 0 4px 12px;margin:12px 0;font-style:italic;font-size:17px}
+.idea small{display:block;font:500 11px "IBM Plex Mono";font-style:normal;color:var(--mute);margin-top:4px}
+/* footer */
+footer{background:var(--ink);color:#fff;margin-top:34px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:0}
+footer .c{padding:32px 22px;border-right:1px solid #333}footer .c:first-child{padding-left:0}footer .c:last-child{border-right:0}
+footer h2{font:900 64px/.85 "Archivo";font-stretch:62%;text-transform:uppercase;margin:0}footer h2 span{color:var(--red)}
+footer h4{font:600 12px "IBM Plex Mono";text-transform:uppercase;color:var(--red);margin:0 0 10px}
+footer p{margin:3px 0;font:400 13.5px/1.5 "IBM Plex Mono";color:#ddd}
+.soc{display:flex;gap:0;margin-top:16px}.soc a{width:44px;height:44px;display:grid;place-items:center;border:1px solid #444;margin-right:-1px}.soc a:hover{background:var(--red);text-decoration:none}
+.legal{border-top:1px solid #333;font:400 11.5px "IBM Plex Mono";color:#999;padding:12px 0}
+@media(max-width:1000px){.grid,.low{grid-template-columns:1fr}.col{border-right:0;padding-left:0;padding-right:0;border-bottom:1px solid var(--rule)}.figs{grid-template-columns:repeat(2,1fr)}.figs div:nth-child(2){border-right:0}.bull{grid-template-columns:1fr}.bull .pages{padding:0 26px 26px}footer .wrap{grid-template-columns:1fr}footer .c{border-right:0;padding-left:0}.lead .body{columns:1}.mast .side{display:none}}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span class="live">Concept B · « Manifeste » — maquette académique non officielle</span><span id="today"></span><span>Services centraux · Yaoundé</span></div></div>
+<header class="wrap mast">
+  <div class="row">
+    <h1>Espace<span>/</span>CRC</h1>
+    <div class="side"><b>Le journal interne</b>des services centraux<br>Croix-Rouge camerounaise<br><a class="me" href="#"><img src="../assets/img/profil-armalle.jpg" alt=""><span>NKE LESSOUGA Armalle<small>Stagiaire en communication</small></span></a></div>
+  </div>
+  <nav class="nav">
+    <a class="on" href="#"><small>01</small>À la une</a><a href="#"><small>02</small>Notes</a><a href="#"><small>03</small>Bulletin</a><a href="#"><small>04</small>Agenda</a><a href="#"><small>05</small>Forum</a><a href="#"><small>06</small>Documents</a><a href="#"><small>07</small>Courrier</a><a href="#"><small>08</small>Annuaire</a><a href="#"><small>09</small>Idées</a>
+  </nav>
+</header>
+<div class="flash"><b>Flash</b><div class="m"><div id="flash"></div></div></div>
+
+<main class="wrap">
+  <section class="grid">
+    <article class="col lead" id="lead"></article>
+    <div class="col notes"><div class="kick">Notes de service <span id="nb"></span></div><ul id="notes"></ul></div>
+    <div class="col"><div class="kick">Agenda <span>7 jours</span></div><table class="ag" id="ag"></table>
+      <div class="stamp"><b id="acc"></b>accusés de lecture enregistrés sur la dernière note de service. Lire, c’est confirmer.</div></div>
+  </section>
+
+  <section class="figs">
+    <div><b class="r">62%</b><span>apprennent les décisions par le bouche-à-oreille</span></div>
+    <div><b>3 j</b><span>délai moyen d’un courrier interne</span></div>
+    <div><b>1/2</b><span>ne trouve pas la dernière version d’un document</span></div>
+    <div><b class="r">78%</b><span>veulent un espace unique d’information</span></div>
+  </section>
+
+  <section class="bull">
+    <div class="tx"><div class="mono" style="font-size:12px;text-transform:uppercase;margin-bottom:10px">Bulletin interne · N°1 · Décembre 2026</div><h2>CRC Infos<br>est sorti.</h2><p>Mieux s’informer pour mieux servir : diagnostic, plan d’action, interview, portraits et agenda.</p><a class="b" href="../newsletter/index.html">Lire le numéro →</a></div>
+    <div class="pages"><img src="../newsletter/page-1.jpg" alt=""><img src="../newsletter/page-3.jpg" alt=""><img src="../newsletter/page-7.jpg" alt=""></div>
+  </section>
+
+  <section class="low">
+    <div class="col"><div class="kick">Documents <span>dernières versions</span></div><table class="docs"><thead><tr><th>Titre</th><th>Type</th><th>Dir.</th><th>Date</th></tr></thead><tbody id="docs"></tbody></table></div>
+    <div class="col poll"><div class="kick">Sondage <span id="pt"></span></div><div class="g" style="font:800 22px/1.15 Archivo" id="pq"></div><div id="po"></div></div>
+    <div class="col"><div class="kick">Boîte à idées <span>les plus soutenues</span></div><div id="ideas"></div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="c"><h2>Informer.<br>Relier.<br><span>Servir.</span></h2><div class="soc"><a href="https://www.facebook.com/lacroixrougecamerounaise/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a><a href="https://x.com/CroixRougeCam" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a><a href="http://croix-rouge.cm/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i></a><a href="mailto:info@croix-rouge.cm"><i class="fa-solid fa-envelope"></i></a></div></div>
+  <div class="c"><h4>Adresse</h4><p>63, rue 2005<br>(rue Henry Dunant)<br>BP 631 Yaoundé<br>Cameroun</p></div>
+  <div class="c"><h4>Contacts</h4><p>Tél. (237) 2 22 22 41 77<br>Fax (237) 22 22 41 77<br>info@croix-rouge.cm</p></div>
+  <div class="c"><h4>Rédaction</h4><p>NKE LESSOUGA Armalle<br>Stagiaire en communication</p></div>
+</div><div class="wrap legal">© 2026 Espace CRC — maquette réalisée dans le cadre d’un projet académique, non officielle. Noms et chiffres fictifs. Photos : Wikimedia Commons.</div></footer>
+
+<script src="../js/data.js"></script><script src="common.js"></script>
+<script>
+const {C,esc}=H,$=id=>document.getElementById(id);
+$('today').textContent=H.d(new Date(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fl=C.flash.map(f=>`<span>${esc(f)}</span>`).join('');$('flash').innerHTML=fl+fl;
+const L=C.news.find(n=>n.id==='n2'), au=H.P(L.auteur);
+$('lead').innerHTML=`<div class="kick">À la une <span>${esc(L.type)} · ${H.sig(L.service)}</span></div><div class="duo"><img src="../assets/img/volontaires-4.jpg" alt=""></div><h2>${esc(L.titre)}</h2><p class="dek">${esc(L.resume)}</p><div class="by">PAR ${esc(au.nom).toUpperCase()} · ${H.ago(L.date).toUpperCase()}</div><div class="body">${esc(L.corps).split(/(?<=\.)\s+/).reduce((a,s,i)=>{a[Math.min(Math.floor(i/2),2)]=(a[Math.min(Math.floor(i/2),2)]||'')+s+' ';return a},[]).map(p=>`<p>${p}</p>`).join('')}</div>`;
+const notes=C.news.filter(n=>n.type==='Note de service'||n.important||n.type==='Communiqué').slice(0,6);
+$('nb').textContent=H.unread().length+' non lues';
+$('notes').innerHTML=notes.map((n,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><div><b>${esc(n.titre)}</b><small>${n.important?'<span class="imp">IMPORTANT</span>':''}${H.sig(n.service)} · ${H.ago(n.date)}</small></div></li>`).join('');
+$('ag').innerHTML=H.upcoming(6).map(e=>`<tr><td>${H.d(e.date,{weekday:'short',day:'2-digit'}).toUpperCase()}<br>${H.t(e.date)}</td><td><b>${esc(e.titre)}</b><small>${esc(e.lieu)}</small></td></tr>`).join('');
+$('acc').textContent=C.news[0].accuses;
+$('docs').innerHTML=[...C.documents].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6).map(d=>`<tr><td>${esc(d.titre)}</td><td><span class="tag">${d.type}</span></td><td>${H.sig(d.service)}</td><td>${H.d(d.date,{day:'2-digit',month:'2-digit'})}</td></tr>`).join('');
+$('pq').textContent=C.poll.question;$('pt').textContent=H.pollTotal+' votes';
+$('po').innerHTML=[...C.poll.options].sort((a,b)=>b.votes-a.votes).map(o=>{const p=Math.round(o.votes*100/H.pollTotal);return `<div class="o"><div><span>${esc(o.label)}</span><span>${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+$('ideas').innerHTML=[...C.ideas].sort((a,b)=>b.votes-a.votes).slice(0,3).map(i=>`<div class="idea">« ${esc(i.texte)} »<small>${esc(i.auteur).toUpperCase()} · ${i.votes} SOUTIENS</small></div>`).join('');
+</script>
+</body>
+</html>

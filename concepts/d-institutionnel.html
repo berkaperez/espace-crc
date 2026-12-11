@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept D · Institutionnel — Espace CRC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Slab:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--red:#DA291C;--redd:#A51E14;--char:#2B2F36;--ink:#1D2129;--mute:#5C6370;--bg:#F3F4F6;--line:#E1E4E8}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.55 Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+.w{width:min(1200px,calc(100% - 40px));margin:0 auto}
+/* utility bar */
+.util{background:var(--char);color:#D7DAE0;font-size:13px}
+.util .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;flex-wrap:wrap}
+.util .langs a{padding:0 8px;border-right:1px solid #555}.util .langs a:last-child{border-right:0}.util .langs a.on{color:#fff;font-weight:700}
+.util .demo{color:#FFB4AE}
+/* brand header */
+.brand{border-bottom:1px solid var(--line)}
+.brand .w{display:flex;align-items:center;gap:18px;padding:18px 0}
+.mark{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.bn b{display:block;font:700 26px/1.1 "Roboto Slab",serif;letter-spacing:-.01em}
+.bn span{color:var(--mute);font-size:14.5px}
+.brand .sp{flex:1}
+.search{display:flex;border:1px solid #C9CDD3;border-radius:3px;overflow:hidden;width:300px}
+.search input{border:0;padding:10px 12px;font:inherit;flex:1;min-width:0;outline:none}
+.search button{border:0;background:var(--red);color:#fff;width:44px;cursor:pointer}
+.me{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2}.me img{width:42px;height:42px;border-radius:50%;object-fit:cover}.me b{display:block;font-size:14px}
+/* nav */
+.nav{background:#fff;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.nav .w{display:flex;overflow-x:auto;scrollbar-width:none}
+.nav a{padding:15px 18px;font-weight:500;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+.nav a:hover{color:var(--red)}.nav a.on{color:var(--red);border-bottom-color:var(--redd);font-weight:700}
+.nav a i{font-size:11px;margin-left:5px;opacity:.6}
+/* hero carousel */
+.hero{position:relative;height:520px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s}.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.box{position:absolute;left:max(20px,calc((100% - 1200px)/2));bottom:46px;width:min(520px,calc(100% - 40px));background:#fff;padding:26px 28px;box-shadow:0 10px 30px rgba(0,0,0,.25);border-top:5px solid var(--red)}
+.box small{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.box h2{font:700 27px/1.2 "Roboto Slab",serif;margin:8px 0 10px}
+.box p{margin:0 0 14px;color:var(--mute)}
+.more{color:var(--red);font-weight:700;display:inline-flex;gap:8px;align-items:center}.more:hover{text-decoration:underline}
+.hctl{position:absolute;right:max(20px,calc((100% - 1200px)/2));bottom:46px;display:flex;gap:8px;align-items:center}
+.hctl button{width:44px;height:44px;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:15px}
+.hctl .dots{display:flex;gap:6px;margin-right:8px}.hctl .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}.hctl .dots i.on{background:#fff}
+/* flash */
+.flash{background:#FFF4F3;border-bottom:1px solid #F6D3CF}
+.flash .w{display:flex;gap:14px;align-items:center;padding:11px 0;font-size:14.5px}
+.flash b{background:var(--red);color:#fff;font-size:12px;padding:3px 9px;border-radius:2px;text-transform:uppercase;letter-spacing:.06em;flex:none}
+section.s{padding:52px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:12px}
+.sh h2{font:700 30px/1.1 "Roboto Slab",serif;margin:0;position:relative;padding-left:16px}
+.sh h2::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:5px;background:var(--red)}
+.sh a{color:var(--red);font-weight:700;font-size:15px}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line)}
+.pil{padding:26px 18px;text-align:center;border-right:1px solid var(--line);transition:background .2s}
+.pil:last-child{border-right:0}.pil:hover{background:#FFF4F3}
+.pil i{font-size:34px;color:var(--red);margin-bottom:12px}
+.pil b{display:block;font-size:15px;line-height:1.3}.pil span{font-size:13px;color:var(--mute)}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.nc img{width:100%;height:200px;object-fit:cover;display:block}
+.nc .meta{font-size:13px;color:var(--mute);margin:12px 0 6px;display:flex;gap:10px}
+.nc .meta b{color:var(--red);text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.nc h3{font:700 19px/1.3 "Roboto Slab",serif;margin:0 0 8px}.nc:hover h3{color:var(--red)}
+.nc p{margin:0;color:var(--mute);font-size:15px}
+.list{margin-top:26px;border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.list a:hover b{color:var(--red)}.list small{color:var(--mute);font-size:13px}.list .tg{font-size:12px;border:1px solid var(--line);padding:2px 8px;border-radius:2px;color:var(--mute)}
+/* SG message */
+.msg{background:var(--bg)}
+.msg .w{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.port{width:260px;height:300px;background:linear-gradient(160deg,#3A3F48,#1E2228);display:grid;place-items:center;color:#fff;font:700 64px "Roboto Slab";position:relative}
+.port::after{content:"Photo à venir";position:absolute;bottom:12px;font:500 12px Roboto;opacity:.6}
+.msg small{color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+.msg blockquote{font:500 26px/1.4 "Roboto Slab",serif;margin:12px 0 16px;color:var(--ink)}
+.msg cite{font-style:normal;color:var(--mute)}.msg cite b{color:var(--ink);display:block}
+/* agenda + figures */
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.ev{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .d{width:64px;flex:none;text-align:center;border:1px solid var(--line);border-top:4px solid var(--red);padding:6px 0;line-height:1.1}
+.ev .d b{display:block;font:700 24px "Roboto Slab"}.ev .d small{font-size:11px;text-transform:uppercase;color:var(--mute);font-weight:700}
+.ev h4{margin:2px 0 4px;font-size:16px}.ev p{margin:0;font-size:14px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:#fff;padding:22px}
+.figs b{display:block;font:900 44px/1 Roboto;color:var(--red)}.figs span{font-size:14px;color:var(--mute)}
+.bull{display:flex;gap:20px;align-items:center;margin-top:24px;background:var(--char);color:#fff;padding:20px}
+.bull img{width:92px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.bull h4{margin:0 0 4px;font:700 20px "Roboto Slab"}.bull p{margin:0 0 10px;color:#C9CDD3;font-size:14px}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:10px 18px;font-weight:700;font-size:14px;border-radius:2px}.btn:hover{background:var(--redd)}
+/* footer */
+footer{background:#1D2026;color:#C9CDD3;font-size:14.5px}
+footer .top{border-bottom:1px solid #333840}
+footer .top .w{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px;padding:40px 0}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer p{margin:4px 0}footer a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;gap:8px;margin-top:14px}.soc a{width:38px;height:38px;border-radius:50%;background:#333840;display:grid;place-items:center;color:#fff}.soc a:hover{background:var(--red);text-decoration:none}
+footer .bot .w{padding:14px 0;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:960px){.pillars{grid-template-columns:repeat(3,1fr)}.pil:nth-child(3){border-right:0}.pil:nth-child(-n+3){border-bottom:1px solid var(--line)}.news{grid-template-columns:1fr}.msg .w,.two{grid-template-columns:1fr}.search{display:none}footer .top .w{grid-template-columns:1fr 1fr}.hero{height:460px}}
+@media(max-width:600px){.pillars{grid-template-columns:repeat(2,1fr)}.me div{display:none}.list a{grid-template-columns:1fr}.bn b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="util"><div class="w"><span class="langs"><a class="on" href="#">Français</a><a href="#">English</a></span><span class="demo">Concept D · « Institutionnel » — maquette académique non officielle</span><span>Services centraux · Yaoundé</span></div></div>
+<header class="brand"><div class="w">
+  <span class="mark"><i class="fa-solid fa-hand-holding-heart"></i></span>
+  <div class="bn"><b>Espace CRC</b><span>Croix-Rouge camerounaise · Plateforme interne des services centraux</span></div>
+  <div class="sp"></div>
+  <form class="search" onsubmit="return false"><input placeholder="Rechercher sur Espace CRC"><button><i class="fa-solid fa-magnifying-glass"></i></button></form>
+  <a class="me" href="#"><img src="../assets/img/profil-armalle.jpg" alt=""><div><b>NKE LESSOUGA Armalle</b>Stagiaire en communication</div></a>
+</div></header>
+<nav class="nav"><div class="w">
+  <a class="on" href="#">Accueil</a><a href="#">Actualités<i class="fa-solid fa-chevron-down"></i></a><a href="#">Notes de service</a><a href="#">Bulletin CRC Infos</a><a href="#">Agenda</a><a href="#">Directions<i class="fa-solid fa-chevron-down"></i></a><a href="#">Documents</a><a href="#">Forum</a><a href="#">Annuaire</a>
+</div></nav>
+
+<div class="hero" id="hero"></div>
+<div class="flash"><div class="w"><b>Info flash</b><span id="flash"></span></div></div>
+
+<section class="s"><div class="w">
+  <div class="sh"><h2>Nos directions</h2><a href="#">Organigramme →</a></div>
+  <div class="pillars" id="pil"></div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="w">
+  <div class="sh"><h2>Dernières actualités</h2><a href="#">Toutes les actualités →</a></div>
+  <div class="news" id="news"></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section class="s msg"><div class="w">
+  <div class="port">SG</div>
+  <div><small>Le mot de la Secrétaire générale</small>
+    <blockquote>« L’information est un outil de travail au même titre qu’un véhicule ou un kit de premiers secours. Partageons-la au bon moment, avec les bonnes personnes. »</blockquote>
+    <cite><b>Aïcha MOUNCHIPOU</b>Secrétaire générale (personnage fictif) · extrait de l’interview de CRC Infos N°1</cite><br><br><a class="btn" href="../newsletter/index.html">Lire l’interview</a></div>
+</div></section>
+
+<section class="s"><div class="w two">
+  <div><div class="sh"><h2>À l’agenda</h2><a href="#">Calendrier →</a></div><div id="ag"></div></div>
+  <div><div class="sh"><h2>En chiffres</h2></div>
+    <div class="figs"><div><b>62 %</b><span>apprennent les décisions par le bouche-à-oreille</span></div><div><b>3 jours</b><span>délai moyen d’un courrier interne</span></div><div><b>1 sur 2</b><span>ne trouve pas la dernière version d’un document</span></div><div><b>78 %</b><span>souhaitent un espace unique d’information</span></div></div>
+    <div class="bull"><img src="../newsletter/page-1.jpg" alt=""><div><h4>CRC Infos N°1</h4><p>Le bulletin interne des services centraux.</p><a class="btn" href="../newsletter/index.html">Lire le bulletin</a></div></div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="top"><div class="w">
+    <div><h4>Espace CRC</h4><p>Plateforme de communication interne des services centraux de la Croix-Rouge camerounaise.</p><p style="margin-top:10px">Rédaction : NKE LESSOUGA Armalle</p><div class="soc"><a href="https://www.facebook.com/lacroixrougecamerounaise/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a><a href="https://x.com/CroixRougeCam" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a><a href="http://croix-rouge.cm/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i></a><a href="mailto:info@croix-rouge.cm"><i class="fa-solid fa-envelope"></i></a></div></div>
+    <div><h4>Contacts</h4><p>63, rue 2005 (rue Henry Dunant)</p><p>BP 631 Yaoundé, Cameroun</p><p>Tél. (237) 2 22 22 41 77</p><p>info@croix-rouge.cm</p></div>
+    <div><h4>Accès rapide</h4><p><a href="#">Notes de service</a></p><p><a href="#">Documents</a></p><p><a href="#">Courrier interne</a></p><p><a href="#">Boîte à idées</a></p></div>
+    <div><h4>Les 7 Principes</h4><p>Humanité · Impartialité · Neutralité · Indépendance · Volontariat · Unité · Universalité</p></div>
+  </div></div>
+  <div class="bot"><div class="w"><span>© 2026 Espace CRC — maquette réalisée dans le cadre d’un projet académique, non officielle.</span><span>Photos : Wikimedia Commons</span></div></div>
+</footer>
+
+<script src="../js/data.js"></script><script src="common.js"></script>
+<script>
+const {C,esc}=H,$=id=>document.getElementById(id);
+const S=[['volontaires-4.jpg','n2'],['don-de-sang.jpg','n5'],['equipe-terrain.jpg','n7']];
+$('hero').innerHTML=S.map(([img,id],i)=>{const n=C.news.find(x=>x.id===id);return `<div class="slide ${i?'':'on'}"><img src="../assets/img/${img}" alt=""><div class="box"><small>${esc(n.type)} · ${H.sig(n.service)}</small><h2>${esc(n.titre)}</h2><p>${esc(n.resume)}</p><a class="more" href="#">En savoir plus <i class="fa-solid fa-arrow-right"></i></a></div></div>`}).join('')+`<div class="hctl"><span class="dots">${S.map((_,i)=>`<i data-i="${i}" class="${i?'':'on'}"></i>`).join('')}</span><button data-d="-1" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button><button data-d="1" aria-label="Suivant"><i class="fa-solid fa-chevron-right"></i></button></div>`;
+let cur=0;const go=i=>{cur=(i+S.length)%S.length;document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('on',k===cur));document.querySelectorAll('.dots i').forEach((s,k)=>s.classList.toggle('on',k===cur))};
+$('hero').addEventListener('click',e=>{const b=e.target.closest('[data-d]'),d=e.target.closest('[data-i]');if(b)go(cur+ +b.dataset.d);if(d)go(+d.dataset.i)});setInterval(()=>go(cur+1),7000);
+$('flash').textContent=C.flash[0];
+$('pil').innerHTML=C.services.filter(s=>!['pres','sg'].includes(s.id)).map(s=>`<a class="pil" href="#"><i class="fa-solid ${s.icon}"></i><b>${(n=>esc(n.charAt(0).toUpperCase()+n.slice(1)))(s.nom.replace(/^Direction (de la |des |du |de l’)/,'').replace('Direction administrative et financière','Administration et finances'))}</b><span>${s.sigle}</span></a>`).join('');
+const im={n1:'volontaires-3',n3:'volontariat',n4:'volontaires-2',n6:'volontaires-1'};
+const rest=C.news.filter(n=>!['n2','n5','n7'].includes(n.id));
+$('news').innerHTML=rest.slice(0,3).map(n=>`<a class="nc" href="#"><img src="../assets/img/${im[n.id]||'volontaires-1'}.jpg" alt=""><div class="meta"><b>${esc(n.type)}</b><span>${H.d(n.date,{day:'numeric',month:'long',year:'numeric'})}</span></div><h3>${esc(n.titre)}</h3><p>${esc(n.resume)}</p></a>`).join('');
+$('list').innerHTML=rest.slice(3).concat(C.news.filter(n=>['n5','n7'].includes(n.id))).map(n=>`<a href="#"><small>${H.d(n.date,{day:'numeric',month:'short',year:'numeric'})}</small><b>${esc(n.titre)}</b><span class="tg">${esc(n.type)}</span></a>`).join('');
+$('ag').innerHTML=H.upcoming(5).map(e=>`<div class="ev"><div class="d"><small>${H.d(e.date,{month:'short'})}</small><b>${new Date(e.date).getDate()}</b></div><div><h4>${esc(e.titre)}</h4><p>${H.d(e.date,{weekday:'long'})} · ${H.t(e.date)} · ${esc(e.lieu)}</p></div></div>`).join('');
+</script>
+</body>
+</html>
