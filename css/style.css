@@ -1081,3 +1081,6 @@ body{background:
 @media (max-width:860px){.me::after{display:none}}
 @media (hover:hover){ .me::after{left:-2px;top:-2px;width:54px;height:54px;
   -webkit-mask:radial-gradient(circle,transparent 23.5px,#000 24.5px);mask:radial-gradient(circle,transparent 23.5px,#000 24.5px)} }
+/* fix: keep KPI label on its own line under the number */
+.kpi div > span{display:block}
+.kpi b{display:block;width:fit-content}
